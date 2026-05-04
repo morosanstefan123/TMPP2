@@ -1,4 +1,4 @@
-# main.py - Sistem de Management Bibliotecă Online
+# main.py - Sistem de Management pentru o Bibliotecă Online
 # Laborator 1: OOP + SOLID
 # Laborator 2: Factory Method + Abstract Factory
 # Laborator 3: Builder + Prototype + Singleton
@@ -92,8 +92,13 @@ from models.visitor import (
 )
 
 
+def linie_separator():
+    print("\n" + "=" * 70 + "\n")
+
+
 def demo_laborator_1():
-    print("=== DEMO LABORATOR 1 - OOP & SOLID ===")
+    """Demonstrație pentru Laboratorul 1: OOP și principiile SOLID."""
+    print("=== LABORATOR 1 - OOP ȘI SOLID ===")
 
     biblioteca = Biblioteca()
 
@@ -110,16 +115,18 @@ def demo_laborator_1():
     print(biblioteca.imprumuta_carte(membru, "978-1593279288"))
     print(carte1.obtine_informatii())
 
-    print("\nRezultate căutare pentru 'python':")
+    print("\nRezultate căutare pentru cuvântul 'python':")
     rezultate = biblioteca.cauta_carti("python")
-    for c in rezultate:
-        print(c.obtine_informatii())
 
-    print("\n" + "=" * 60 + "\n")
+    for carte in rezultate:
+        print(carte.obtine_informatii())
+
+    linie_separator()
 
 
 def demo_factory_method():
-    print("=== DEMO LABORATOR 2 - FACTORY METHOD ===")
+    """Demonstrație pentru paternul Factory Method."""
+    print("=== LABORATOR 2 - FACTORY METHOD ===")
 
     fabrica_fictiune = FabricaFicțiune()
     print(fabrica_fictiune.creeaza_si_descrie_carte(
@@ -135,11 +142,12 @@ def demo_factory_method():
         "978-9734688180"
     ))
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
 def demo_abstract_factory():
-    print("=== DEMO LABORATOR 2 - ABSTRACT FACTORY ===")
+    """Demonstrație pentru paternul Abstract Factory."""
+    print("=== LABORATOR 2 - ABSTRACT FACTORY ===")
 
     fabrica_stiinta = FabricaStiinta()
     carte_stiinta = fabrica_stiinta.creeaza_carte()
@@ -159,16 +167,24 @@ def demo_abstract_factory():
     print("\nCarte creată:", carte_copii.obtine_informatii())
     print("Etichetă asociată:", fabrica_copii.creeaza_eticheta())
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
+
+
+def demo_laborator_2():
+    """Demonstrație completă pentru Laboratorul 2."""
+    print("=== LABORATOR 2 - PATERNURI CREAȚIONALE ===\n")
+    demo_factory_method()
+    demo_abstract_factory()
 
 
 def demo_laborator_3():
-    print("=== DEMO LABORATOR 3 - BUILDER, PROTOTYPE, SINGLETON ===\n")
+    """Demonstrație pentru Builder, Prototype și Singleton."""
+    print("=== LABORATOR 3 - BUILDER, PROTOTYPE, SINGLETON ===\n")
 
     print("Test Singleton:")
     bib1 = Biblioteca()
     bib2 = Biblioteca()
-    print("bib1 is bib2 →", bib1 is bib2)
+    print("bib1 este aceeași instanță ca bib2:", bib1 is bib2)
     print(bib1)
     print()
 
@@ -193,13 +209,14 @@ def demo_laborator_3():
 
     print("Originală:", carte_originala.obtine_informatii())
     print("Copie modificată:", carte_copie.obtine_informatii())
-    print("Sunt aceeași instanță?", carte_originala is carte_copie)
+    print("Sunt aceeași instanță:", carte_originala is carte_copie)
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
 def demo_laborator_4():
-    print("=== DEMO LABORATOR 4 - ADAPTER, COMPOSITE, FACADE ===\n")
+    """Demonstrație pentru Adapter, Composite și Facade."""
+    print("=== LABORATOR 4 - ADAPTER, COMPOSITE, FACADE ===\n")
 
     print("Test Adapter:")
     carte_externa = CarteExternaAPI(
@@ -212,7 +229,7 @@ def demo_laborator_4():
     adapter = CarteExternaAdapter(carte_externa)
     carte_adaptata = adapter.transforma_in_carte()
 
-    print("Carte externă transformată în Carte internă:")
+    print("Carte externă transformată în carte internă:")
     print(carte_adaptata.obtine_informatii())
     print()
 
@@ -241,11 +258,12 @@ def demo_laborator_4():
     print(facade.inregistreaza_carte(carte_facade))
     print(facade.imprumuta_carte_simplu(membru, "978-0201485677"))
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
 def demo_laborator_5():
-    print("=== DEMO LABORATOR 5 - FLYWEIGHT, DECORATOR, BRIDGE, PROXY ===\n")
+    """Demonstrație pentru Flyweight, Decorator, Bridge și Proxy."""
+    print("=== LABORATOR 5 - FLYWEIGHT, DECORATOR, BRIDGE, PROXY ===\n")
 
     print("Test Flyweight:")
     detalii_clean_code = FabricaFlyweightCarte.obtine_detalii(
@@ -262,7 +280,7 @@ def demo_laborator_5():
     print(exemplar2.afiseaza())
     print(exemplar3.afiseaza())
     print("Număr obiecte Flyweight create:", FabricaFlyweightCarte.numar_obiecte_create())
-    print("Exemplarele folosesc aceleași detalii?", exemplar1.detalii is exemplar2.detalii)
+    print("Exemplarele folosesc aceleași detalii:", exemplar1.detalii is exemplar2.detalii)
     print()
 
     print("Test Decorator:")
@@ -299,11 +317,12 @@ def demo_laborator_5():
     print(proxy.citeste(membru_standard))
     print(proxy.citeste(membru_premium))
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
 def demo_laborator_6():
-    print("=== DEMO LABORATOR 6 - STRATEGY, OBSERVER, COMMAND, MEMENTO, ITERATOR ===\n")
+    """Demonstrație pentru Strategy, Observer, Command, Memento și Iterator."""
+    print("=== LABORATOR 6 - STRATEGY, OBSERVER, COMMAND, MEMENTO, ITERATOR ===\n")
 
     print("Test Strategy:")
     carti = [
@@ -314,18 +333,21 @@ def demo_laborator_6():
 
     motor_cautare = MotorCautareBiblioteca(CautareDupaTitlu())
     rezultate = motor_cautare.cauta(carti, "python")
+
     print("Căutare după titlu:")
     for carte in rezultate:
         print(carte.obtine_informatii())
 
     motor_cautare.seteaza_strategie(CautareDupaAutor())
     rezultate = motor_cautare.cauta(carti, "martin")
+
     print("\nCăutare după autor:")
     for carte in rezultate:
         print(carte.obtine_informatii())
 
     motor_cautare.seteaza_strategie(CautareDupaGen())
     rezultate = motor_cautare.cauta(carti, "programare")
+
     print("\nCăutare după gen:")
     for carte in rezultate:
         print(carte.obtine_informatii())
@@ -391,11 +413,12 @@ def demo_laborator_6():
     for carte in colectie:
         print(carte.obtine_informatii())
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
 def demo_laborator_7():
-    print("=== DEMO LABORATOR 7 - CHAIN, STATE, MEDIATOR, TEMPLATE METHOD, VISITOR ===\n")
+    """Demonstrație pentru Chain of Responsibility, State, Mediator, Template Method și Visitor."""
+    print("=== LABORATOR 7 - CHAIN, STATE, MEDIATOR, TEMPLATE METHOD, VISITOR ===\n")
 
     print("Test Chain of Responsibility:")
     bibliotecar = BibliotecarHandler()
@@ -475,11 +498,12 @@ def demo_laborator_7():
     for element in elemente:
         print(element.accepta(xml_visitor))
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
-def demo_template_method_si_decorator_vechi():
-    print("=== DEMO EXTRA - Template Method + Decorator vechi ===\n")
+def demo_extra():
+    """Demonstrație extra pentru codul vechi: Template Method și Decorator pe Carte."""
+    print("=== DEMO EXTRA - TEMPLATE METHOD VECHI + DECORATOR PE CARTE ===\n")
 
     print("Test Template Method vechi:")
     proces = ProcesImprumutStandard()
@@ -495,19 +519,70 @@ def demo_template_method_si_decorator_vechi():
     carte_editie = CarteEditieLimitata(carte_autograf)
     print("Carte decorată:", carte_editie.obtine_informatii())
 
-    print("\n" + "=" * 60 + "\n")
+    linie_separator()
 
 
-def main():
+def ruleaza_toate_demo_urile():
+    """Rulează toate demonstrațiile proiectului."""
     demo_laborator_1()
-    demo_factory_method()
-    demo_abstract_factory()
+    demo_laborator_2()
     demo_laborator_3()
     demo_laborator_4()
     demo_laborator_5()
     demo_laborator_6()
     demo_laborator_7()
-    demo_template_method_si_decorator_vechi()
+    demo_extra()
+
+
+def afiseaza_meniu():
+    """Afișează meniul principal al aplicației."""
+    print("==============================================")
+    print(" SISTEM DE MANAGEMENT PENTRU BIBLIOTECĂ ONLINE")
+    print("==============================================")
+    print("1. Demonstrație Laborator 1 - OOP și SOLID")
+    print("2. Demonstrație Laborator 2 - Factory Method și Abstract Factory")
+    print("3. Demonstrație Laborator 3 - Builder, Prototype și Singleton")
+    print("4. Demonstrație Laborator 4 - Adapter, Composite și Facade")
+    print("5. Demonstrație Laborator 5 - Flyweight, Decorator, Bridge și Proxy")
+    print("6. Demonstrație Laborator 6 - Strategy, Observer, Command, Memento și Iterator")
+    print("7. Demonstrație Laborator 7 - Chain, State, Mediator, Template Method și Visitor")
+    print("8. Demonstrație extra - cod deja existent")
+    print("0. Rulează toate demonstrațiile")
+    print("q. Ieșire")
+    print("==============================================")
+
+
+def main():
+    """Punctul principal de pornire al aplicației."""
+    optiuni = {
+        "1": demo_laborator_1,
+        "2": demo_laborator_2,
+        "3": demo_laborator_3,
+        "4": demo_laborator_4,
+        "5": demo_laborator_5,
+        "6": demo_laborator_6,
+        "7": demo_laborator_7,
+        "8": demo_extra,
+        "0": ruleaza_toate_demo_urile
+    }
+
+    while True:
+        afiseaza_meniu()
+        alegere = input("Alege o opțiune: ").strip().lower()
+
+        if alegere == "q":
+            print("Aplicația s-a închis.")
+            break
+
+        functie_demo = optiuni.get(alegere)
+
+        if functie_demo:
+            print()
+            functie_demo()
+            input("Apasă Enter pentru a reveni la meniu...")
+            print()
+        else:
+            print("Opțiune invalidă. Încearcă din nou.\n")
 
 
 if __name__ == "__main__":
