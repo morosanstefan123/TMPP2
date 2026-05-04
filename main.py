@@ -3,36 +3,47 @@
 # Laborator 2: Factory Method + Abstract Factory
 # Laborator 3: Builder + Prototype + Singleton
 # Laborator 4: Adapter + Composite + Facade
+# Laborator 5: Flyweight + Decorator + Bridge + Proxy
 
 from models.membru import Membru
 from models.carte import Carte
 from models.biblioteca import Biblioteca
 
-# === IMPORTURI PENTRU FACTORY METHOD (Lab 2) ===
 from models.factory_method import (
     FabricaFicțiune,
     FabricaNonFicțiune
 )
 
-# === IMPORTURI PENTRU ABSTRACT FACTORY (Lab 2) ===
 from models.abstract_factory import (
     FabricaStiinta,
     FabricaCopii
 )
 
-# === IMPORTURI PENTRU LAB 3 ===
 from models.builder import CarteBuilder
 from models.biblioteca import ProcesImprumutStandard
 from models.carte import CarteCuAutograf, CarteEditieLimitata
 
-# === IMPORTURI PENTRU LAB 4 ===
 from models.adapter import CarteExternaAPI, CarteExternaAdapter
 from models.composite import CategorieCarte, CarteElement
 from models.facade import BibliotecaFacade
 
+from models.flyweight import FabricaFlyweightCarte, ExemplarCarte
+from models.decorator import (
+    NotificareSimpla,
+    NotificareEmailDecorator,
+    NotificareSMSDecorator,
+    NotificarePushDecorator
+)
+from models.bridge import (
+    PlatformaWeb,
+    PlatformaMobil,
+    ContinutCarte,
+    ContinutRevista
+)
+from models.proxy import CarteDigitalaReala, ProxyCarteDigitala
+
 
 def demo_laborator_1():
-    """Demonstrație clasică din Laborator 1 (OOP + SOLID)"""
     print("=== DEMO LABORATOR 1 - OOP & SOLID ===")
 
     biblioteca = Biblioteca()
@@ -59,7 +70,6 @@ def demo_laborator_1():
 
 
 def demo_factory_method():
-    """Demonstrație Factory Method - Laborator 2"""
     print("=== DEMO LABORATOR 2 - FACTORY METHOD ===")
 
     fabrica_fictiune = FabricaFicțiune()
@@ -80,7 +90,6 @@ def demo_factory_method():
 
 
 def demo_abstract_factory():
-    """Demonstrație Abstract Factory - Laborator 2"""
     print("=== DEMO LABORATOR 2 - ABSTRACT FACTORY ===")
 
     fabrica_stiinta = FabricaStiinta()
@@ -105,10 +114,8 @@ def demo_abstract_factory():
 
 
 def demo_laborator_3():
-    """Demonstrație Builder, Prototype, Singleton - Laborator 3"""
     print("=== DEMO LABORATOR 3 - BUILDER, PROTOTYPE, SINGLETON ===\n")
 
-    # Singleton
     print("Test Singleton:")
     bib1 = Biblioteca()
     bib2 = Biblioteca()
@@ -116,7 +123,6 @@ def demo_laborator_3():
     print(bib1)
     print()
 
-    # Builder
     print("Test Builder:")
     builder = CarteBuilder()
     carte_noua = (
@@ -130,7 +136,6 @@ def demo_laborator_3():
     print("Carte construită cu Builder:", carte_noua.obtine_informatii())
     print()
 
-    # Prototype
     print("Test Prototype:")
     carte_originala = Carte("Design Patterns", "Gang of Four", "0-201-63361-2", "Design")
     carte_copie = carte_originala.clone()
@@ -144,41 +149,9 @@ def demo_laborator_3():
     print("\n" + "=" * 60 + "\n")
 
 
-def demo_template_method_si_decorator():
-    """
-    Atenție:
-    Acestea țin de laboratoare mai târzii:
-    - Decorator = Lab 5
-    - Template Method = Lab 7
-    Le păstrăm momentan fiindcă deja există în proiect.
-    """
-
-    print("=== DEMO Template Method + Decorator ===\n")
-
-    # Template Method
-    print("Test Template Method:")
-    proces = ProcesImprumutStandard()
-    membru = Membru("Stefan", "stefan@example.com", "M001")
-    carte = Carte("Test Template", "Autor Test", "ISBN-TM")
-    rezultat = proces.proces_imprumut(membru, carte)
-    print(rezultat)
-    print()
-
-    # Decorator
-    print("Test Decorator:")
-    carte_base = Carte("Carte Normală", "Autor", "ISBN-DEC")
-    carte_autograf = CarteCuAutograf(carte_base)
-    carte_editie = CarteEditieLimitata(carte_autograf)
-    print("Carte decorată:", carte_editie.obtine_informatii())
-
-    print("\n" + "=" * 60 + "\n")
-
-
 def demo_laborator_4():
-    """Demonstrație Adapter, Composite și Facade - Laborator 4"""
     print("=== DEMO LABORATOR 4 - ADAPTER, COMPOSITE, FACADE ===\n")
 
-    # Adapter
     print("Test Adapter:")
     carte_externa = CarteExternaAPI(
         book_title="Artificial Intelligence: A Modern Approach",
@@ -194,7 +167,6 @@ def demo_laborator_4():
     print(carte_adaptata.obtine_informatii())
     print()
 
-    # Composite
     print("Test Composite:")
     categorie_programare = CategorieCarte("Programare")
     categorie_python = CategorieCarte("Python")
@@ -209,7 +181,6 @@ def demo_laborator_4():
     print(categorie_programare.afiseaza())
     print()
 
-    # Facade
     print("Test Facade:")
     biblioteca = Biblioteca()
     facade = BibliotecaFacade(biblioteca)
@@ -224,13 +195,98 @@ def demo_laborator_4():
     print("\n" + "=" * 60 + "\n")
 
 
+def demo_laborator_5():
+    print("=== DEMO LABORATOR 5 - FLYWEIGHT, DECORATOR, BRIDGE, PROXY ===\n")
+
+    print("Test Flyweight:")
+    detalii_clean_code = FabricaFlyweightCarte.obtine_detalii(
+        "Clean Code",
+        "Robert C. Martin",
+        "Programare"
+    )
+
+    exemplar1 = ExemplarCarte("EX001", "978-0132350884", detalii_clean_code)
+    exemplar2 = ExemplarCarte("EX002", "978-0132350884", detalii_clean_code)
+    exemplar3 = ExemplarCarte("EX003", "978-0132350884", detalii_clean_code)
+
+    print(exemplar1.afiseaza())
+    print(exemplar2.afiseaza())
+    print(exemplar3.afiseaza())
+    print("Număr obiecte Flyweight create:", FabricaFlyweightCarte.numar_obiecte_create())
+    print("Exemplarele folosesc aceleași detalii?", exemplar1.detalii is exemplar2.detalii)
+    print()
+
+    print("Test Decorator:")
+    notificare = NotificareSimpla()
+    notificare = NotificareEmailDecorator(notificare)
+    notificare = NotificareSMSDecorator(notificare)
+    notificare = NotificarePushDecorator(notificare)
+
+    print(notificare.trimite("Cartea rezervată este acum disponibilă."))
+    print()
+
+    print("Test Bridge:")
+    platforma_web = PlatformaWeb()
+    platforma_mobil = PlatformaMobil()
+
+    carte_web = ContinutCarte("Design Patterns", "Gang of Four", platforma_web)
+    revista_mobil = ContinutRevista("Revista IT", 42, platforma_mobil)
+
+    print(carte_web.prezinta())
+    print(revista_mobil.prezinta())
+    print()
+
+    print("Test Proxy:")
+    membru_standard = Membru("Ion", "ion@example.com", "M003", este_premium=False)
+    membru_premium = Membru("Maria", "maria@example.com", "M004", este_premium=True)
+
+    carte_digitala = CarteDigitalaReala(
+        "Python Avansat",
+        "Conținut complet al cărții digitale..."
+    )
+
+    proxy = ProxyCarteDigitala(carte_digitala)
+
+    print(proxy.citeste(membru_standard))
+    print(proxy.citeste(membru_premium))
+
+    print("\n" + "=" * 60 + "\n")
+
+
+def demo_template_method_si_decorator_vechi():
+    """
+    Acestea erau deja în proiectul tău:
+    - Template Method ține de Lab 7
+    - Decorator pe Carte ține de Lab 5, dar acum avem și decorator separat pentru notificări.
+    """
+
+    print("=== DEMO EXTRA - Template Method + Decorator vechi ===\n")
+
+    print("Test Template Method:")
+    proces = ProcesImprumutStandard()
+    membru = Membru("Stefan", "stefan@example.com", "M001")
+    carte = Carte("Test Template", "Autor Test", "ISBN-TM")
+    rezultat = proces.proces_imprumut(membru, carte)
+    print(rezultat)
+    print()
+
+    print("Test Decorator pe Carte:")
+    carte_base = Carte("Carte Normală", "Autor", "ISBN-DEC")
+    carte_autograf = CarteCuAutograf(carte_base)
+    carte_editie = CarteEditieLimitata(carte_autograf)
+    print("Carte decorată:", carte_editie.obtine_informatii())
+
+    print("\n" + "=" * 60 + "\n")
+
+
 def main():
     demo_laborator_1()
     demo_factory_method()
     demo_abstract_factory()
     demo_laborator_3()
     demo_laborator_4()
-    demo_template_method_si_decorator()
+    demo_laborator_5()
+    demo_template_method_si_decorator_vechi()
 
 
 if __name__ == "__main__":
