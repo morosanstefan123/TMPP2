@@ -1,4 +1,5 @@
 import copy
+from abc import ABC, abstractmethod
 
 class Carte:
     """Clasa care reprezintă o carte în bibliotecă."""
@@ -31,3 +32,20 @@ class Carte:
         Prototype Pattern: creează o copie profundă independentă a cărții.
         """
         return copy.deepcopy(self)
+
+class CarteDecorator(ABC):
+    def __init__(self, carte: Carte):
+        self._carte = carte
+
+    def obtine_informatii(self) -> str:
+        return self._carte.obtine_informatii()
+
+
+class CarteCuAutograf(CarteDecorator):
+    def obtine_informatii(self) -> str:
+        return self._carte.obtine_informatii() + " [+ Autograf autor]"
+
+
+class CarteEditieLimitata(CarteDecorator):
+    def obtine_informatii(self) -> str:
+        return self._carte.obtine_informatii() + " [+ Ediție limitată]"

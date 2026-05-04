@@ -1,6 +1,7 @@
 from typing import List
 from .carte import Carte
 from .membru import Membru
+from abc import ABC, abstractmethod
 
 class Biblioteca:
     """
@@ -33,3 +34,42 @@ class Biblioteca:
 
     def __str__(self):
         return f"Bibliotecă Singleton: {len(self._carti)} cărți, {len(self._membri)} membri"
+
+class ProcesImprumutTemplate(ABC):
+    """Template Method: definește scheletul procesului de împrumut"""
+    
+    def proces_imprumut(self, membru: Membru, carte: Carte) -> str:
+        if not self.verifica_disponibilitate(carte):
+            return "Carte indisponibilă"
+        
+        self.inregistreaza_imprumut(membru, carte)
+        self.notifica_utilizator(membru, carte)
+        self.actualizeaza_stoc(carte)
+        return self.finalizeaza_proces(membru, carte)
+
+    def verifica_disponibilitate(self, carte: Carte) -> bool:
+        return carte._disponibila
+
+    @abstractmethod
+    def inregistreaza_imprumut(self, membru: Membru, carte: Carte) -> None:
+        pass
+
+    def notifica_utilizator(self, membru: Membru, carte: Carte) -> None:
+        print(f"Notificare: {membru.nume}, împrumutat '{carte.titlu}'")
+
+    def actualizeaza_stoc(self, carte: Carte) -> None:
+        carte.imprumuta()
+
+    @abstractmethod
+    def finalizeaza_proces(self, membru: Membru, carte: Carte) -> str:
+        pass
+
+
+class ProcesImprumutStandard(ProcesImprumutTemplate):
+    """Implementare standard"""
+    
+    def inregistreaza_imprumut(self, membru: Membru, carte: Carte) -> None:
+        membru._carti_imprumutate.append(carte)
+
+    def finalizeaza_proces(self, membru: Membru, carte: Carte) -> str:
+        return f"Împrumut standard finalizat pentru {membru.nume}"
