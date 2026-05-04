@@ -4,6 +4,7 @@
 # Laborator 3: Builder + Prototype + Singleton
 # Laborator 4: Adapter + Composite + Facade
 # Laborator 5: Flyweight + Decorator + Bridge + Proxy
+# Laborator 6: Strategy + Observer + Command + Memento + Iterator
 
 from models.membru import Membru
 from models.carte import Carte
@@ -41,6 +42,27 @@ from models.bridge import (
     ContinutRevista
 )
 from models.proxy import CarteDigitalaReala, ProxyCarteDigitala
+
+from models.strategy import (
+    MotorCautareBiblioteca,
+    CautareDupaTitlu,
+    CautareDupaAutor,
+    CautareDupaGen
+)
+from models.observer import (
+    MembruObservator,
+    SubiectCarteDisponibila
+)
+from models.command import (
+    ManagerComenzi,
+    ComandaImprumutaCarte,
+    ComandaReturneazaCarte
+)
+from models.memento import (
+    BibliotecaOriginator,
+    IstoricBiblioteca
+)
+from models.iterator import ColectieCarti
 
 
 def demo_laborator_1():
@@ -253,13 +275,99 @@ def demo_laborator_5():
     print("\n" + "=" * 60 + "\n")
 
 
-def demo_template_method_si_decorator_vechi():
-    """
-    Acestea erau deja în proiectul tău:
-    - Template Method ține de Lab 7
-    - Decorator pe Carte ține de Lab 5, dar acum avem și decorator separat pentru notificări.
-    """
+def demo_laborator_6():
+    print("=== DEMO LABORATOR 6 - STRATEGY, OBSERVER, COMMAND, MEMENTO, ITERATOR ===\n")
 
+    print("Test Strategy:")
+    carti = [
+        Carte("Python Crash Course", "Eric Matthes", "978-1593279288", "Programare"),
+        Carte("Clean Code", "Robert C. Martin", "978-0132350884", "Programare"),
+        Carte("Harry Potter", "J.K. Rowling", "978-0747532743", "Ficțiune")
+    ]
+
+    motor_cautare = MotorCautareBiblioteca(CautareDupaTitlu())
+    rezultate = motor_cautare.cauta(carti, "python")
+    print("Căutare după titlu:")
+    for carte in rezultate:
+        print(carte.obtine_informatii())
+
+    motor_cautare.seteaza_strategie(CautareDupaAutor())
+    rezultate = motor_cautare.cauta(carti, "martin")
+    print("\nCăutare după autor:")
+    for carte in rezultate:
+        print(carte.obtine_informatii())
+
+    motor_cautare.seteaza_strategie(CautareDupaGen())
+    rezultate = motor_cautare.cauta(carti, "programare")
+    print("\nCăutare după gen:")
+    for carte in rezultate:
+        print(carte.obtine_informatii())
+    print()
+
+    print("Test Observer:")
+    subiect = SubiectCarteDisponibila("Clean Code")
+    observator1 = MembruObservator("Stefan")
+    observator2 = MembruObservator("Andrei")
+
+    subiect.adauga_observator(observator1)
+    subiect.adauga_observator(observator2)
+    subiect.carte_devine_disponibila()
+    print()
+
+    print("Test Command:")
+    membru = Membru("Maria", "maria@example.com", "M006")
+    carte_command = Carte("Refactoring", "Martin Fowler", "978-0201485677", "Programare")
+
+    manager = ManagerComenzi()
+
+    comanda_imprumut = ComandaImprumutaCarte(membru, carte_command)
+    print(manager.executa_comanda(comanda_imprumut))
+    print(carte_command.obtine_informatii())
+    print(manager.undo_ultima_comanda())
+    print(carte_command.obtine_informatii())
+
+    comanda_imprumut_2 = ComandaImprumutaCarte(membru, carte_command)
+    print(manager.executa_comanda(comanda_imprumut_2))
+
+    comanda_returnare = ComandaReturneazaCarte(membru, carte_command)
+    print(manager.executa_comanda(comanda_returnare))
+    print()
+
+    print("Test Memento:")
+    biblioteca_originator = BibliotecaOriginator()
+    istoric = IstoricBiblioteca()
+
+    biblioteca_originator.adauga_carte(Carte("Carte 1", "Autor 1", "ISBN-1", "Test"))
+    biblioteca_originator.adauga_carte(Carte("Carte 2", "Autor 2", "ISBN-2", "Test"))
+
+    istoric.salveaza(biblioteca_originator.salveaza_stare())
+
+    biblioteca_originator.adauga_carte(Carte("Carte 3", "Autor 3", "ISBN-3", "Test"))
+
+    print("Stare după adăugarea cărții 3:")
+    print(biblioteca_originator.afiseaza_carti())
+
+    stare_anterioara = istoric.undo()
+    if stare_anterioara:
+        biblioteca_originator.restaureaza_stare(stare_anterioara)
+
+    print("\nStare după restaurare:")
+    print(biblioteca_originator.afiseaza_carti())
+    print()
+
+    print("Test Iterator:")
+    colectie = ColectieCarti()
+    colectie.adauga_carte(Carte("Carte Iterator 1", "Autor A", "IT-1", "Demo"))
+    colectie.adauga_carte(Carte("Carte Iterator 2", "Autor B", "IT-2", "Demo"))
+    colectie.adauga_carte(Carte("Carte Iterator 3", "Autor C", "IT-3", "Demo"))
+
+    for carte in colectie:
+        print(carte.obtine_informatii())
+
+    print("\n" + "=" * 60 + "\n")
+
+
+def demo_template_method_si_decorator_vechi():
     print("=== DEMO EXTRA - Template Method + Decorator vechi ===\n")
 
     print("Test Template Method:")
@@ -286,6 +394,7 @@ def main():
     demo_laborator_3()
     demo_laborator_4()
     demo_laborator_5()
+    demo_laborator_6()
     demo_template_method_si_decorator_vechi()
 
 
