@@ -5,6 +5,7 @@
 # Laborator 4: Adapter + Composite + Facade
 # Laborator 5: Flyweight + Decorator + Bridge + Proxy
 # Laborator 6: Strategy + Observer + Command + Memento + Iterator
+# Laborator 7: Chain of Responsibility + State + Mediator + Template Method + Visitor
 
 from models.membru import Membru
 from models.carte import Carte
@@ -63,6 +64,32 @@ from models.memento import (
     IstoricBiblioteca
 )
 from models.iterator import ColectieCarti
+
+from models.chain import (
+    CerereImprumut,
+    BibliotecarHandler,
+    ManagerBibliotecaHandler,
+    AdministratorHandler
+)
+from models.state import CarteCuStare
+from models.mediator import (
+    BibliotecaMediatorConcret,
+    MembruMediator,
+    BibliotecarMediator,
+    ServiciuNotificariMediator
+)
+from models.template_method import (
+    RaportCarti,
+    RaportMembri,
+    RaportImprumuturi
+)
+from models.visitor import (
+    CarteExportabila,
+    MembruExportabil,
+    ExportCSVVisitor,
+    ExportJSONVisitor,
+    ExportXMLVisitor
+)
 
 
 def demo_laborator_1():
@@ -367,10 +394,94 @@ def demo_laborator_6():
     print("\n" + "=" * 60 + "\n")
 
 
+def demo_laborator_7():
+    print("=== DEMO LABORATOR 7 - CHAIN, STATE, MEDIATOR, TEMPLATE METHOD, VISITOR ===\n")
+
+    print("Test Chain of Responsibility:")
+    bibliotecar = BibliotecarHandler()
+    manager = ManagerBibliotecaHandler()
+    admin = AdministratorHandler()
+
+    bibliotecar.seteaza_urmatorul(manager).seteaza_urmatorul(admin)
+
+    cerere_simpla = CerereImprumut("Stefan", "Clean Code", 1)
+    cerere_medie = CerereImprumut("Andrei", "Design Patterns", 2)
+    cerere_speciala = CerereImprumut("Maria", "Carte rară", 3)
+
+    print(bibliotecar.proceseaza(cerere_simpla))
+    print(bibliotecar.proceseaza(cerere_medie))
+    print(bibliotecar.proceseaza(cerere_speciala))
+    print()
+
+    print("Test State:")
+    carte_state = CarteCuStare("Python Avansat")
+
+    print("Stare inițială:", carte_state.stare_curenta())
+    print(carte_state.imprumuta())
+    print("Stare curentă:", carte_state.stare_curenta())
+    print(carte_state.rezerva())
+    print("Stare curentă:", carte_state.stare_curenta())
+    print(carte_state.returneaza())
+    print("Stare curentă:", carte_state.stare_curenta())
+    print()
+
+    print("Test Mediator:")
+    mediator = BibliotecaMediatorConcret()
+
+    membru = MembruMediator("Membru Stefan")
+    bibliotecar_m = BibliotecarMediator("Bibliotecar Ana")
+    notificari = ServiciuNotificariMediator("Serviciu Notificări")
+
+    mediator.inregistreaza(membru)
+    mediator.inregistreaza(bibliotecar_m)
+    mediator.inregistreaza(notificari)
+
+    print(membru.trimite_mesaj("Bibliotecar Ana", "Vreau să rezerv o carte."))
+    print(bibliotecar_m.trimite_mesaj("Serviciu Notificări", "Trimite confirmare pentru rezervare."))
+    print(notificari.trimite_mesaj("Membru Stefan", "Rezervarea a fost confirmată."))
+    print()
+
+    print("Test Template Method:")
+    raport_carti = RaportCarti(120)
+    raport_membri = RaportMembri(45)
+    raport_imprumuturi = RaportImprumuturi(17)
+
+    print(raport_carti.genereaza_raport())
+    print()
+    print(raport_membri.genereaza_raport())
+    print()
+    print(raport_imprumuturi.genereaza_raport())
+    print()
+
+    print("Test Visitor:")
+    elemente = [
+        CarteExportabila("Clean Code", "Robert C. Martin", "978-0132350884"),
+        MembruExportabil("Stefan", "stefan@example.com")
+    ]
+
+    csv_visitor = ExportCSVVisitor()
+    json_visitor = ExportJSONVisitor()
+    xml_visitor = ExportXMLVisitor()
+
+    print("Export CSV:")
+    for element in elemente:
+        print(element.accepta(csv_visitor))
+
+    print("\nExport JSON:")
+    for element in elemente:
+        print(element.accepta(json_visitor))
+
+    print("\nExport XML:")
+    for element in elemente:
+        print(element.accepta(xml_visitor))
+
+    print("\n" + "=" * 60 + "\n")
+
+
 def demo_template_method_si_decorator_vechi():
     print("=== DEMO EXTRA - Template Method + Decorator vechi ===\n")
 
-    print("Test Template Method:")
+    print("Test Template Method vechi:")
     proces = ProcesImprumutStandard()
     membru = Membru("Stefan", "stefan@example.com", "M001")
     carte = Carte("Test Template", "Autor Test", "ISBN-TM")
@@ -395,6 +506,7 @@ def main():
     demo_laborator_4()
     demo_laborator_5()
     demo_laborator_6()
+    demo_laborator_7()
     demo_template_method_si_decorator_vechi()
 
 
